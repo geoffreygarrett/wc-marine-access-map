@@ -1,0 +1,40 @@
+---
+description: Map rendering, legends, labels, render semantics
+globs: src/marine_zones/{plotting,render_semantics,place_labels}.py,data/manual/place_labels.csv
+alwaysApply: false
+---
+
+# Plotting
+
+## Layer prep (required before drawing)
+
+`plotting.run_plotting` calls `prepare_aoi_plot_layers(marine, biosphere, sampaz_reference)`:
+
+- **marine_access** — SAMPAZ fills (excludes Betty's Bay + Kogelberg)
+- **biosphere_ctx** — Kogelberg Core/Buffer (light fill + edge)
+- **reference_all** — dashed SAMPAZ MPA boundaries, court-ordered closures
+
+Do not re-merge these layers into one symbology loop without going through semantics.
+
+## Legend groups (`render_semantics.py`)
+
+- Marine access / restrictions — access_class colors
+- Biosphere context — Core vs Buffer (separate entries)
+- Reference overlays — SAMPAZ boundary vs legal closure line styles
+- Points — access, optional poaching
+
+Grouped legend: `build_legend_handles()` in `plotting.py`. Edit labels in `render_semantics` constants, not ad hoc in plot loops.
+
+## Layout
+
+- `LEGEND_LOCS` per AOI; north arrow via `north_arrow_axes_coords(legend_loc)` — avoid corner collisions.
+- Town labels: `place_labels.choose_label_placement()` + `clip_on=True`.
+- Scale bar: data coords lower-left; keep clear of reference footnotes.
+
+## Outputs
+
+- `{aoi}_figure_landscape.{png,pdf,svg}` — report layout with title/footer
+- `{aoi}_map_only.*` — map only
+- `western_cape_marine_access_overview_*` when plotting all AOIs
+
+After plot changes: `python3 -m marine_zones.plotting --aoi <slug> --layout both` and check legend/labels visually.

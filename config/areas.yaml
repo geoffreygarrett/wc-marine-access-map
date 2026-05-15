@@ -1,0 +1,19 @@
+# Bounding-box AOIs for initial scoping only.
+# Replace these with curated coastline-following AOI polygons in a future revision.
+crs: "EPSG:4326"
+
+areas:
+  false_bay:
+    description: "Cape Point / Simon's Town / Muizenberg / Gordon's Bay"
+    bbox: [18.32, -34.38, 18.86, -34.03] # minx, miny, maxx, maxy
+
+  pringle_to_hawston:
+    description: "Pringle Bay / Betty's Bay / Kleinmond / Hermanus / Hawston"
+    bbox: [18.74, -34.52, 19.35, -34.20]
+
+  hawston_to_quoin_point:
+    description: "Hawston / Hermanus / Gansbaai / Quoin Point / Struisbaai-side coast"
+    bbox: [19.20, -35.05, 20.20, -34.32]
+
+overview:
+  plot_extent: [18.15, -35.08, 20.35, -33.78]

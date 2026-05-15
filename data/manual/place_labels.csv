@@ -1,0 +1,15 @@
+aoi,name,lon,lat,kind,priority,dx,dy,align
+false_bay,Simon’s Town,18.435,-34.193,town,1,4,4,left
+false_bay,Muizenberg,18.472,-34.107,town,1,4,4,left
+false_bay,Strand,18.827,-34.117,town,1,4,4,left
+false_bay,Gordon’s Bay,18.864,-34.159,town,1,4,4,left
+pringle_to_hawston,Pringle Bay,18.828,-34.348,town,1,4,4,left
+pringle_to_hawston,Betty’s Bay,18.914,-34.360,town,1,4,4,left
+pringle_to_hawston,Kleinmond,19.036,-34.340,town,1,4,4,left
+pringle_to_hawston,Hawston,19.125,-34.388,town,1,4,4,left
+pringle_to_hawston,Hermanus,19.234,-34.418,town,1,4,4,left
+hawston_to_quoin_point,Hermanus,19.234,-34.418,town,1,4,4,left
+hawston_to_quoin_point,Stanford,19.456,-34.439,town,2,4,4,left
+hawston_to_quoin_point,Gansbaai,19.350,-34.583,town,1,4,4,left
+hawston_to_quoin_point,Quoin Point,19.657,-34.778,landmark,1,4,4,left
+hawston_to_quoin_point,Struisbaai,20.045,-34.800,town,1,4,4,left

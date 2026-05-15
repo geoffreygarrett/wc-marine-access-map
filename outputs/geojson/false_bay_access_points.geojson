@@ -1,0 +1,16 @@
+{
+"type": "FeatureCollection",
+"name": "false_bay_access_points",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Kommetjie", "type": "public_launch_site", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.322263888355021, -34.140225000162864 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Witsands", "type": "public_launch_site", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.344638888482173, -34.177583333324229 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Miller's Point Main Slipway", "type": "public_launch_site", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.473952133679255, -34.230533751122628 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Miller's Point Second Slipway", "type": "public_launch_site", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.474616666412601, -34.234319443875968 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Sonwabe", "type": "public_launch_site", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.510713888783673, -34.09599722236127 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Strand Beach Road", "type": "public_launch_site", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.827172221862181, -34.118113889636568 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Hottentots Holland", "type": "public_launch_site", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.816988888664007, -34.105144444256567 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Harbour Island, Gordon's Bay", "type": "port", "municipality": "City of Cape Town", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.858083333185089, -34.152258332462843 ] } },
+{ "type": "Feature", "properties": { "source": "Western Cape GIS", "name": "Rooiels Coastal Slipway", "type": "public_launch_site", "municipality": "Overstrand", "status": null, "notes": "Public launch sites from DEA&DP service." }, "geometry": { "type": "Point", "coordinates": [ 18.817446494848856, -34.298936427451153 ] } }
+]
+}

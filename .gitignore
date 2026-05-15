@@ -1,0 +1,31 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local env / secrets
+.env
+.env.*
+
+# Large duplicate release bundle (regenerate from pipeline)
+outputs/package/
+outputs/maps/Archive.zip
+
+# Ingested caches can be re-fetched; keep manual/source_drop in repo
+data/interim/
+data/processed/

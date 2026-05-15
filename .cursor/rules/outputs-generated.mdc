@@ -1,0 +1,20 @@
+---
+description: Generated outputs — regenerate, do not hand-edit
+globs: outputs/**/*
+alwaysApply: false
+---
+
+# Generated outputs
+
+Files under `outputs/geojson/`, `outputs/maps/`, `outputs/reports/`, and `outputs/package/` are **pipeline products**.
+
+To update maps or GeoJSON after logic changes:
+
+```bash
+python3 -m marine_zones.normalize --config config/sources.yaml --areas config/areas.yaml
+python3 -m marine_zones.plotting --areas config/areas.yaml --layout both
+```
+
+Do not patch `outputs/geojson/*.geojson` as a substitute for fixing `normalize.py` or `config/sources.yaml`.
+
+Package folder `outputs/package/wc_marine_access_dataset_*` is a release bundle — rebuild via project packaging scripts if present, not manual copy-paste.

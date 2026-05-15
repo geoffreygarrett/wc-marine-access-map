@@ -1,0 +1,214 @@
+{
+  "sampaz_apr2022": {
+    "input_columns": [
+      "OBJECTID",
+      "WDPAID",
+      "CUR_NME",
+      "CUR_ZON_NM",
+      "CUR_ZON_TY",
+      "CUR_ZON_CD",
+      "WMCM_TYPE",
+      "MAJ_TYPE",
+      "SITE_TYPE",
+      "D_DCLAR",
+      "LEGAL_STAT",
+      "GIS_AREA",
+      "Shape.STArea()",
+      "Shape.STLength()",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "source_date",
+      "dataset_name",
+      "zone_name",
+      "mpa_name",
+      "legal_status",
+      "activity_summary",
+      "access_class",
+      "confidence",
+      "notes"
+    ]
+  },
+  "wc_ports_harbours": {
+    "input_columns": [
+      "ID1",
+      "GID",
+      "CUID",
+      "FEAT_T_ID",
+      "FEAT_TYPE",
+      "SUB_TYPE",
+      "OP_STATUS",
+      "JOB_NR",
+      "EST_RV_DATE",
+      "FEA_R_DATE",
+      "ATT_R_DATE",
+      "CAP_SOURCE",
+      "CAP_METHOD",
+      "SOURCE_DESC",
+      "SOURCE_CURR",
+      "SOURCE_ACCU",
+      "ENTITY_NAME",
+      "GEOM_TYPE",
+      "SAGD_F_TYP",
+      "SAGD_S_TYP",
+      "SAGD_F_DES",
+      "SAGD_S_DES",
+      "OBJECTID",
+      "GEOMETRY_Length",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "name",
+      "type",
+      "municipality",
+      "status",
+      "notes"
+    ]
+  },
+  "wc_cape_town_launch_sites": {
+    "input_columns": [
+      "OBJECTID",
+      "X",
+      "Y",
+      "ANCHOR_nr",
+      "NAME",
+      "GAZETTE_NA",
+      "DISTRICT",
+      "LOCAL",
+      "Mgt_Body",
+      "Mgt_agency",
+      "rsp_agency",
+      "LS_Ownersh",
+      "LS_Type",
+      "LS_Conditi",
+      "Parking",
+      "Ablutions",
+      "Road_name",
+      "Road_type",
+      "Road_owner",
+      "Road_condi",
+      "Nearest",
+      "Comments",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "name",
+      "type",
+      "municipality",
+      "status",
+      "notes"
+    ]
+  },
+  "wc_overberg_launch_sites": {
+    "input_columns": [
+      "OBJECTID",
+      "X",
+      "Y",
+      "ANCHOR_nr",
+      "NAME",
+      "GAZETTE_NA",
+      "DISTRICT",
+      "LOCAL",
+      "Mgt_Body",
+      "Mgt_agency",
+      "rsp_agency",
+      "LS_Ownersh",
+      "LS_Type",
+      "LS_Conditi",
+      "Parking",
+      "Ablutions",
+      "Road_name",
+      "Road_type",
+      "Road_owner",
+      "Road_condi",
+      "Nearest",
+      "Comments",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "name",
+      "type",
+      "municipality",
+      "status",
+      "notes"
+    ]
+  },
+  "kogelberg_biosphere_zones": {
+    "input_columns": [
+      "BIOKG_ID",
+      "BIOKG_ZONE",
+      "BIOKG_AREA",
+      "BIOKG_PERI",
+      "BIOKG_HEC",
+      "ECOSYSTEM",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "zone_name",
+      "zone_type",
+      "ecosystem",
+      "notes",
+      "geometry"
+    ]
+  },
+  "kogelberg_marine_restrictions": {
+    "input_columns": [
+      "BIOKG_ID",
+      "BIOKG_ZONE",
+      "BIOKG_AREA",
+      "BIOKG_PERI",
+      "BIOKG_HEC",
+      "ECOSYSTEM",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "source_date",
+      "dataset_name",
+      "zone_name",
+      "mpa_name",
+      "legal_status",
+      "activity_summary",
+      "access_class",
+      "confidence",
+      "notes"
+    ],
+    "marine_rows": 2
+  },
+  "stony_point_court_closure_2025": {
+    "input_columns": [
+      "closure_name",
+      "closure_type",
+      "reference_note",
+      "reference_url",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "dataset_name",
+      "reference_type",
+      "notes"
+    ],
+    "rows": 1
+  },
+  "dyer_island_court_closure_2025": {
+    "input_columns": [
+      "closure_name",
+      "closure_type",
+      "reference_note",
+      "geometry"
+    ],
+    "output_columns": [
+      "source",
+      "dataset_name",
+      "reference_type",
+      "notes"
+    ],
+    "rows": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "false_bay_sampaz_reference",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "source": "Project digitization from BBRA visual representation", "dataset_name": "Stony Point March 2025 court-ordered closure (digitized reference)", "reference_type": "court_ordered_closure", "notes": "Black dashed reference closure based on website image representation; not an official gazetted GIS boundary.", "aoi_name": "false_bay", "display_name": "False Bay", "description": "Cape Point / Simon's Town / Muizenberg / Gordon's Bay", "plot_extent": null }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 18.8344743, -34.3789387 ], [ 18.8381509, -34.3786628 ], [ 18.8398221, -34.3792145 ], [ 18.8431644, -34.378387 ], [ 18.845118868037364, -34.38 ], [ 18.83377287594173, -34.38 ], [ 18.8344743, -34.3789387 ] ] ], [ [ [ 18.8561996, -34.3792145 ], [ 18.8588735, -34.374525 ], [ 18.86, -34.37390512728134 ], [ 18.86, -34.38 ], [ 18.856813667741406, -34.38 ], [ 18.8561996, -34.3792145 ] ] ] ] } }
+]
+}

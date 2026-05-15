@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "hawston_to_quoin_point_biosphere_overlay",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+
+]
+}

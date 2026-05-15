@@ -1,0 +1,16 @@
+---
+description: Western Cape marine access map — architecture, workflow, module map
+alwaysApply: true
+---
+
+# Project overview
+
+Python package `marine_zones` under `src/`. Three coastal AOIs in `config/areas.yaml`.
+
+**Pipeline:** `ingest` → `normalize` → `plotting` (see root `AGENTS.md` for commands).
+
+**Never treat `outputs/` as source of truth** — regenerate via normalize/plotting after changing `config/` or `src/`.
+
+**Legal:** Maps are illustrative; court closures and SAMPAZ references are digitized boundaries, not fishing advice.
+
+When unsure about layer stacking, read `render_semantics.prepare_aoi_plot_layers()` before editing `plotting.py` fill logic.

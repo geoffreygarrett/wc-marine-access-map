@@ -1,0 +1,35 @@
+---
+description: Ingestion, normalization, sources.yaml, and GeoJSON outputs
+globs: config/**/*,src/marine_zones/{ingest,normalize,sources,classify,restricted_areas,marine_display,socioeconomic,config,utils}.py,data/**/*
+alwaysApply: false
+---
+
+# Data pipeline
+
+## sources.yaml
+
+- `kind` drives `normalize.run_normalization()` branching.
+- ArcGIS sources: set `url` + `field_hints` for zone/MPA columns.
+- Local vectors: `path` under `data/raw/` or `data/manual/`.
+
+## normalize outputs (per AOI slug)
+
+- `{aoi}_marine_zones.geojson` — SAMPAZ + non-Kogelberg enclosures (Kogelberg marine rows may still be present until plot prep).
+- `{aoi}_sampaz_reference.geojson` — Betty's Bay MPA outline + other reference polygons.
+- `{aoi}_biosphere_overlay.geojson` — full Kogelberg zonation (terrestrial + marine).
+- `{aoi}_access_points.geojson`, `{aoi}_socioeconomic.geojson`
+
+## Betty's Bay SAMPAZ
+
+Use `marine_display.extract_bettys_bay_sampaz` / `drop_bettys_bay_sampaz` — do not duplicate MPA fill + biosphere fill at Betty's Bay.
+
+## New source kind
+
+1. Add enum handling in `normalize.py` loop.
+2. Add ingest path in `ingest.py` if non-standard.
+3. Extend `MARINE_COLUMNS` / reference schema only when needed.
+4. Run ingest + normalize; update `tests/`.
+
+## Socioeconomic
+
+Never assign unemployment to marine polygons. Leave null with notes if table missing.

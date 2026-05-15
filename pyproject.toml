@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marine-zones-western-cape"
+version = "0.1.0"
+description = "Marine access and coastal socio-economic mapping for Western Cape."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "geopandas>=1.0.0",
+  "pandas>=2.2.0",
+  "shapely>=2.0.0",
+  "pyogrio>=0.9.0",
+  "requests>=2.32.0",
+  "matplotlib>=3.9.0",
+  "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+map = ["contextily>=1.6.0", "folium>=0.17.0", "leafmap>=0.38.0"]
+dev = ["pytest>=8.3.0", "ruff>=0.6.0"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 320
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

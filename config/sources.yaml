@@ -1,0 +1,110 @@
+# Source registry for ingestion and normalization.
+# Replace placeholder URLs/paths with current authoritative endpoints where required.
+defaults:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+
+sources:
+  - name: sampaz_apr2022
+    enabled: true
+    kind: marine_zone
+    source_type: arcgis_rest
+    dataset_name: "South African Marine Protected Area Zones (SAMPAZ) April 2022"
+    source: "DFFE EGIS / SAMPAZ"
+    source_date: "2022-04"
+    url: "https://dffeportal.environment.gov.za/hosting/rest/services/PACA/SAMPAZ/MapServer/0"
+    notes: "Authoritative SAMPAZ ArcGIS service layer."
+    field_hints:
+      zone_name: ["CUR_ZON_NM", "ZONE_NAME", "ZONE", "name"]
+      mpa_name: ["CUR_NME", "MPA_NAME", "MPA", "AREA_NAME"]
+      legal_status: ["CUR_ZON_TY", "LEGAL_STAT", "STATUS", "RULES"]
+      activity_summary: ["CUR_ZON_TY", "WMCM_TYPE", "DESC", "DESCRIPTION"]
+
+  - name: wc_ports_harbours
+    enabled: true
+    kind: access_point
+    source_type: arcgis_rest
+    dataset_name: "Western Cape Transportation - Ports and Harbours"
+    source: "Western Cape GIS"
+    url: "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/Transportation/MapServer/15"
+    notes: "Western Cape GIS Harbours (Transportation layer 15)."
+
+  - name: wc_cape_town_launch_sites
+    enabled: true
+    kind: access_point
+    source_type: arcgis_rest
+    dataset_name: "Western Cape public launch sites - Cape Town"
+    source: "Western Cape GIS"
+    url: "https://gis.westerncape.gov.za/server2/rest/services/DEADP/Public_Launch_Sites_DEADP_version/MapServer/1"
+    notes: "Public launch sites from DEA&DP service."
+
+  - name: wc_overberg_launch_sites
+    enabled: true
+    kind: access_point
+    source_type: arcgis_rest
+    dataset_name: "Western Cape public launch sites - Overberg"
+    source: "Western Cape GIS"
+    url: "https://gis.westerncape.gov.za/server2/rest/services/DEADP/Public_Launch_Sites_DEADP_version/MapServer/3"
+    notes: "Public launch sites from DEA&DP service."
+
+  - name: kogelberg_biosphere_zones
+    enabled: true
+    kind: biosphere_overlay
+    source_type: local_vector
+    dataset_name: "Kogelberg Biosphere Reserve zones (kobio_zones_final)"
+    source: "SANBI / Kogelberg Biosphere Reserve"
+    path: "data/raw/source_drop/kogelberg/kobio_zones_final.shp"
+    notes: "Full biosphere zonation for map context; includes terrestrial and marine classes."
+
+  - name: kogelberg_marine_restrictions
+    enabled: true
+    kind: restricted_enclosure
+    source_type: local_vector
+    dataset_name: "Kogelberg marine biosphere restriction enclosures"
+    source: "SANBI / Kogelberg Biosphere Reserve"
+    path: "data/raw/source_drop/kogelberg/kobio_zones_final.shp"
+    notes: "Marine ECOSYSTEM polygons only; merged into marine zone outputs for restriction mapping."
+
+  - name: stony_point_court_closure_2025
+    enabled: true
+    kind: court_ordered_closure
+    source_type: local_vector
+    dataset_name: "Stony Point March 2025 court-ordered closure (digitized reference)"
+    source: "Project digitization from BBRA visual representation"
+    path: "data/manual/closures/bettys_bay_stony_point_court_ordered_closure_2025.geojson"
+    source_date: "2025-03"
+    notes: "Black dashed reference closure based on website image representation; not an official gazetted GIS boundary."
+
+  - name: dyer_island_court_closure_2025
+    enabled: true
+    kind: court_ordered_closure
+    source_type: local_vector
+    dataset_name: "Dyer Island March 2025 court-ordered closure (digitized reference)"
+    source: "Project digitization from website visual representation"
+    path: "data/manual/closures/dyer_island_court_ordered_closure_2025.geojson"
+    source_date: "2025-03"
+    notes: "Black dashed reference closure based on website image representation; not an official gazetted GIS boundary."
+
+  - name: mdb_wards_2020
+    enabled: false
+    kind: socioeconomic_geometry
+    source_type: local_vector
+    dataset_name: "Municipal Demarcation Board Wards 2020"
+    source: "MDB"
+    path: "data/raw/source_drop/mdb_wards_2020.shp"
+    notes: "Download ward boundaries and place locally."
+
+  - name: socioeconomic_table
+    enabled: false
+    kind: socioeconomic_table
+    source_type: local_table
+    dataset_name: "Stats SA labour-market proxy table"
+    source: "Stats SA / municipal profiles / validated fallback source"
+    path: "data/raw/source_drop/socioeconomic_metrics.csv"
+    join_key_table: "geo_code"
+    metric_candidates: ["unemployment_rate", "municipality_unemployment_rate", "working_age_share"]
+    metric_unit: "percent"
+    source_year: null
+    confidence_default: "low"
+    notes: "Never invent ward unemployment. Document proxy and quality."

@@ -1,0 +1,15 @@
+---
+description: Python conventions for this repo
+globs: src/**/*.py,tests/**/*.py
+alwaysApply: false
+---
+
+# Python style
+
+- `from __future__ import annotations` in library modules.
+- Keep changes scoped; match existing patterns (dataclasses, small helpers, minimal comments).
+- Prefer extending `render_semantics` / `marine_display` over duplicating legend or Betty's Bay logic in `plotting.py`.
+- Use `Paths()` from `marine_zones.config` for project paths, not hard-coded strings scattered in new code.
+- GeoDataFrame writes: `utils.safe_to_file` (forces WGS84).
+- Optional deps: `contextily` behind try/import in `plotting.py`.
+- Ruff line-length 320 in `pyproject.toml` — do not drive-by reformat unrelated files.

@@ -1,0 +1,25 @@
+---
+description: Tests, reports, and change verification
+globs: tests/**/*
+alwaysApply: false
+---
+
+# Tests and quality
+
+Run `python3 -m pytest -q` before finishing map or pipeline edits.
+
+| Change | Likely tests |
+|--------|----------------|
+| classify / SAMPAZ text | `test_classify.py` |
+| Kogelberg, Betty's Bay | `test_restricted_areas.py`, `test_marine_display.py` |
+| Layer split / legend | `test_render_semantics.py`, `test_plotting_legend_groups.py` |
+| Labels, north arrow | `test_place_labels.py`, `test_plotting.py` |
+| CRS / schema | `test_crs.py`, `test_schema.py` |
+
+Reports after normalize:
+
+- `outputs/reports/summary.md` — class counts per AOI
+- `outputs/reports/restricted_areas_audit.md` — data audit checklist
+- `outputs/reports/{aoi}_map_quality.md` — legend entries, missing layers
+
+Add tests for new legend entries or reference line types; avoid snapshot-testing full PNGs.
